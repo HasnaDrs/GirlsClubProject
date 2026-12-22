@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070d2b">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='%23f6c2ce'%3E%3Cpath d='M100 100C86 52 54 24 20 16L36 86Z'/%3E%3Cpath d='M100 100C114 52 146 24 180 16L164 86Z'/%3E%3Cpath d='M100 100L66 112 58 158C80 148 95 128 100 100Z'/%3E%3Cpath d='M100 100L134 112 142 158C120 148 105 128 100 100Z'/%3E%3C/g%3E%3C/svg%3E">
+  <meta name="description" content="Bloom Tech: a university tech club for women. Events, workshops and learning resources.">
+  <title>Bloom Tech</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/home.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="site-page">
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="bf" viewBox="0 0 200 200">
+      <path d="M 100 100 C 86 52, 54 24, 20 16 L 36 86 L 100 100 Z" fill="#f6c2ce"/>
+      <path d="M 100 100 C 114 52, 146 24, 180 16 L 164 86 L 100 100 Z" fill="#f6c2ce"/>
+      <path d="M 100 100 L 66 112 L 58 158 C 80 148, 95 128, 100 100 Z" fill="#f6c2ce"/>
+      <path d="M 100 100 L 134 112 L 142 158 C 120 148, 105 128, 100 100 Z" fill="#f6c2ce"/>
+    </symbol>
+  </svg>
+
+  <nav class="navbar" aria-label="Main">
+    <a class="nav-brand" href="#home"><svg width="26" height="26"><use href="#bf"/></svg><span>BloomTech</span></a>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#events">Events</a>
+      <a href="#workshops">Workshops</a>
+      <a href="courses.html">Courses</a>
+      <a href="about.html">About</a>
+    </div>
+  </nav>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-inner">
+        <h1 class="brand-hero">
+          <span class="brand-text">BloomTech</span>
+        </h1>
+        <p class="hero-lead">Where ideas bloom into real tech.<br>At BloomTech, we’re building a space where women lead, learners grow, and everyone gains the skills to shine in the digital world.</p>
+        <div class="hero-butterfly" aria-hidden="true">
+          <div class="hb-float">
+            <svg class="hb-svg" viewBox="0 0 200 200" width="200" height="200" focusable="false">
+              <defs>
+                <linearGradient id="hbGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="400" y2="170">
+                  <stop offset="0" stop-color="#ffffff"/>
+                  <stop offset=".35" stop-color="#f6c2ce"/>
+                  <stop offset=".6" stop-color="#ff9ebb"/>
+                  <stop offset="1" stop-color="#a8beff"/>
+                  <animate attributeName="x1" values="0;-200;0" keyTimes="0;.5;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1" dur="10s" repeatCount="indefinite"/>
+                  <animate attributeName="x2" values="400;200;400" keyTimes="0;.5;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1" dur="10s" repeatCount="indefinite"/>
+                </linearGradient>
+              </defs>
+              <g fill="url(#hbGrad)">
+                <g class="hb-wing hb-ul"><path d="M 100 100 C 86 52, 54 24, 20 16 L 36 86 L 100 100 Z"/></g>
+                <g class="hb-wing hb-ur"><path d="M 100 100 C 114 52, 146 24, 180 16 L 164 86 L 100 100 Z"/></g>
+                <g class="hb-wing hb-ll"><path d="M 100 100 L 66 112 L 58 158 C 80 148, 95 128, 100 100 Z"/></g>
+                <g class="hb-wing hb-lr"><path d="M 100 100 L 134 112 L 142 158 C 120 148, 105 128, 100 100 Z"/></g>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="clouds" aria-hidden="true">
+      <div class="cloud-stage"></div>
+    </section>
+
+    <section id="events" class="section">
+      <div class="wrap">
+        <h2 class="reveal">Events</h2>
+        <div class="events-cards-row" id="events-list"></div>
+      </div>
+    </section>
+
+    <section id="workshops" class="section">
+      <div class="wrap">
+        <h2 class="reveal">Workshops</h2>
+        <div class="events-cards-row" id="workshops-list"></div>
+      </div>
+    </section>
+
+    <section id="teams" class="section">
+      <div class="wrap">
+        <h2 class="reveal">Teams</h2>
+        <div class="team-list reveal">
+          <div class="team-item"><canvas class="team-art" width="155" height="260" data-team="0" aria-hidden="true"></canvas><p>Media committee</p></div>
+          <div class="team-item"><canvas class="team-art" width="159" height="260" data-team="1" aria-hidden="true"></canvas><p>Organisations committee</p></div>
+          <div class="team-item"><canvas class="team-art" width="132" height="260" data-team="2" aria-hidden="true"></canvas><p>Technical committee</p></div>
+          <div class="team-item"><canvas class="team-art" width="125" height="260" data-team="3" aria-hidden="true"></canvas><p>Project &amp; evaluation Committee</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="section">
+      <div class="wrap">
+        <h2 class="reveal">Gallery</h2>
+        <div class="coverflow reveal" id="coverflow" role="region" aria-roledescription="carousel" aria-label="Bloom Tech photo gallery">
+          <div class="cf-stage">
+            <button type="button" class="cf-item"><img src="pic/1.jpg" alt="Group photo from the Branding workshop" loading="lazy" decoding="async" draggable="false"></button>
+            <button type="button" class="cf-item"><img src="pic/2.jpg" alt="Bloom Tech banner at the Branding workshop" loading="lazy" decoding="async" draggable="false"></button>
+            <button type="button" class="cf-item"><img src="pic/3.jpg" alt="Visual Principles of Design workshop on screen" loading="lazy" decoding="async" draggable="false"></button>
+            <button type="button" class="cf-item"><img src="pic/4.jpg" alt="Group photo from the Speak English workshop" loading="lazy" decoding="async" draggable="false"></button>
+            <button type="button" class="cf-item"><img src="pic/5.jpg" alt="Bloom Tech roll-up banner next to other club banners" loading="lazy" decoding="async" draggable="false" style="object-position: 15% center"></button>
+          </div>
+          <div class="cf-controls">
+            <button type="button" class="cf-nav cf-prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <div class="cf-dots"></div>
+            <button type="button" class="cf-nav cf-next" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="motivation">
+      <div class="motivation-inner reveal">
+        <p>You don't have to know it all to start. Come as you are, and bloom with us.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="social-links">
+      <a href="https://www.linkedin.com/company/blooctech/home/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.instagram.com/bloomtech___/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <p>© 2026 BloomTech</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

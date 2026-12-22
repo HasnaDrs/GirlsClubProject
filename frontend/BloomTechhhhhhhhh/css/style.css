@@ -1,0 +1,560 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap');
+
+/* ===== Theme Variables (Navy Blue & Pastel Pink) ===== */
+:root {
+  --bg-navy: #070d2b;
+  --bg-navy-mid: #10194b;
+  --card-glass: rgba(16, 25, 75, 0.68);
+  --pink-primary: #f6c2ce;
+  --pink-bright: #ff9ebb;
+  --pink-hover: #ffdbe4;
+  --pink-glow: rgba(246, 194, 206, 0.35);
+  --blue-accent: #6c8cff;
+  --blue-glow: rgba(108, 140, 255, 0.28);
+  --text-light: #f9faff;
+  --text-muted: #c2cbf2;
+  --border-subtle: rgba(246, 194, 206, 0.32);
+  --error-bg: rgba(255, 107, 139, 0.18);
+  --error-text: #ffadc0;
+  --success-bg: rgba(100, 223, 223, 0.18);
+  --success-text: #8effe3;
+  --radius-pill: 999px;
+  --radius-card: 28px;
+  --bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --transition: 0.3s ease;
+}
+
+/* ===== Reset & Base ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Nunito', 'Segoe UI', system-ui, sans-serif;
+  background-color: var(--bg-navy);
+  background-image:
+    radial-gradient(circle at 18% 22%, rgba(108, 140, 255, 0.24), transparent 42%),
+    radial-gradient(circle at 82% 78%, rgba(246, 194, 206, 0.22), transparent 45%),
+    radial-gradient(circle at 50% 50%, rgba(114, 90, 255, 0.12), transparent 60%);
+  color: var(--text-light);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Animated dreamy background aurora orbs */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(75px);
+  z-index: 0;
+  pointer-events: none;
+  animation: floatOrb 12s ease-in-out infinite alternate;
+}
+
+body::before {
+  width: 340px;
+  height: 340px;
+  background: rgba(246, 194, 206, 0.2);
+  top: -80px;
+  left: -60px;
+}
+
+body::after {
+  width: 380px;
+  height: 380px;
+  background: rgba(108, 140, 255, 0.22);
+  bottom: -90px;
+  right: -70px;
+  animation-delay: -6s;
+}
+
+@keyframes floatOrb {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(45px, 35px) scale(1.15); }
+}
+
+@keyframes cardEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ===== Floating Whimsical Particles (Injected by JS) ===== */
+.magic-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.magic-particle {
+  position: absolute;
+  bottom: -40px;
+  opacity: 0;
+  animation: driftUp linear infinite;
+}
+
+.magic-sparkle {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--pink-primary);
+  box-shadow: 0 0 10px var(--pink-primary), 0 0 18px var(--blue-accent);
+}
+
+.magic-butterfly {
+  width: 22px;
+  height: 22px;
+  color: var(--pink-primary);
+  filter: drop-shadow(0 0 8px rgba(246, 194, 206, 0.55));
+}
+
+@keyframes driftUp {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg) scale(0.8);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.75;
+  }
+  50% {
+    transform: translateY(-50vh) translateX(24px) rotate(10deg) scale(1);
+  }
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateY(-110vh) translateX(-18px) rotate(-8deg) scale(0.85);
+    opacity: 0;
+  }
+}
+
+/* Ensure main cards sit above particles */
+.welcome,
+.login,
+.signup,
+.details {
+  position: relative;
+  z-index: 2;
+  animation: cardEnter 0.65s var(--bounce) both;
+}
+
+/* ===== Shared Buttons & Inputs (Pill Style + Magic Glow) ===== */
+.input-field {
+  width: 100%;
+  padding: 13px 20px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border-subtle);
+  background: rgba(7, 13, 43, 0.65);
+  color: var(--text-light);
+  font-family: inherit;
+  font-size: 0.96rem;
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition), transform 0.2s var(--bounce);
+}
+
+.input-field::placeholder {
+  color: var(--text-muted);
+  opacity: 0.78;
+}
+
+.input-field:focus {
+  border-color: var(--pink-primary);
+  box-shadow: 0 0 0 4px var(--pink-glow), 0 0 18px var(--blue-glow);
+  transform: translateY(-1px);
+}
+
+.btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 28px;
+  border-radius: var(--radius-pill);
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-size: 1.04rem;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.28s var(--bounce), background-color var(--transition), box-shadow var(--transition);
+}
+
+/* Shimmer sweep on hover */
+.btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transition: left 0.55s ease;
+}
+
+.btn:hover::after {
+  left: 135%;
+}
+
+.btn-primary {
+  width: 100%;
+  background: linear-gradient(135deg, var(--pink-primary), #ffd6e0);
+  color: var(--bg-navy);
+  box-shadow: 0 8px 22px rgba(246, 194, 206, 0.28);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--pink-hover), #ffe8ee);
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 12px 28px rgba(246, 194, 206, 0.42);
+}
+
+.btn-primary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-primary:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ===== Status / Error Messages ===== */
+.form-message {
+  font-size: 0.9rem;
+  padding: 10px 16px;
+  border-radius: 16px;
+  text-align: center;
+  display: none;
+  animation: cardEnter 0.3s var(--bounce);
+}
+
+.form-message.error {
+  display: block;
+  background: var(--error-bg);
+  color: var(--error-text);
+  border: 1px solid rgba(255, 158, 179, 0.4);
+}
+
+.form-message.success {
+  display: block;
+  background: var(--success-bg);
+  color: var(--success-text);
+  border: 1px solid rgba(128, 255, 219, 0.4);
+}
+
+/* ===== 1. HOME 1 (index.html) ===== */
+.welcome {
+  width: 100%;
+  max-width: 980px;
+  background: var(--card-glass);
+  backdrop-filter: blur(18px);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding: 58px 50px;
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  gap: 44px;
+  align-items: center;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.welcome-intro {
+  position: relative;
+  padding: 24px 20px 24px 36px;
+  border-left: 4px solid var(--pink-primary);
+  border-radius: 42px 0 0 42px;
+}
+
+/* Center-of-attention Club Name + Moving Logo Butterfly */
+.brand-hero {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-size: clamp(2.8rem, 5.5vw, 4.3rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+}
+
+.brand-text {
+  background: linear-gradient(
+    115deg,
+    #ffffff 0%,
+    #f6c2ce 35%,
+    #ff9ebb 60%,
+    #a8beff 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 4px 18px rgba(246, 194, 206, 0.35));
+  animation: titleShimmer 5s ease-in-out infinite alternate;
+}
+
+.brand-butterfly-logo {
+  display: inline-flex;
+  width: 0.95em;
+  height: 0.85em;
+  filter: drop-shadow(0 0 14px rgba(246, 194, 206, 0.65));
+  animation: floatButterfly 3.2s ease-in-out infinite;
+}
+
+.brand-butterfly-logo svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.brand-butterfly-logo .wing {
+  transform-origin: 32px 28px;
+  animation: flapWings 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes floatButterfly {
+  0%, 100% { transform: translateY(0) rotate(-6deg); }
+  50% { transform: translateY(-8px) rotate(6deg); }
+}
+
+@keyframes flapWings {
+  0% { transform: scaleX(1); }
+  100% { transform: scaleX(0.45); }
+}
+
+@keyframes titleShimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 100% center; }
+}
+
+.welcome-intro p {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: pre-line;
+  line-height: 1.7;
+}
+
+.welcome-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.welcome-actions br {
+  display: none;
+}
+
+.welcome-actions a.btn-primary:nth-of-type(2) {
+  background: rgba(16, 25, 75, 0.5);
+  color: var(--pink-primary);
+  border: 1.5px solid var(--pink-primary);
+  box-shadow: 0 6px 18px rgba(108, 140, 255, 0.15);
+}
+
+.welcome-actions a.btn-primary:nth-of-type(2):hover {
+  background: rgba(246, 194, 206, 0.16);
+  box-shadow: 0 10px 26px rgba(246, 194, 206, 0.25);
+}
+
+/* ===== 2. LOGIN & SIGNUP STEP 1 ===== */
+.login,
+.signup,
+.details {
+  width: 100%;
+  max-width: 440px;
+  background: var(--card-glass);
+  backdrop-filter: blur(18px);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding: 42px 36px;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.details {
+  max-width: 560px;
+}
+
+.login-title,
+.signup-title,
+.details-title {
+  text-align: center;
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  background: linear-gradient(120deg, #ffffff, var(--pink-primary), #b8c6ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 26px;
+  letter-spacing: 0.6px;
+}
+
+.login-form,
+.signup-form,
+.details-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Key row on signup.html */
+.key-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.key-row label {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--pink-primary);
+  white-space: nowrap;
+}
+
+/* ===== 3. SIGNUP DETAILS (signup-details.html) ===== */
+.name-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.age-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.age-row label {
+  width: 100%;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: -4px;
+}
+
+.age-row .input-field {
+  flex: 1;
+  min-width: 70px;
+  text-align: center;
+  padding: 11px 12px;
+}
+
+/* Interest Fieldset & Pill Chips */
+.details-form fieldset {
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 20px;
+  padding: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: rgba(7, 13, 43, 0.35);
+}
+
+.details-form legend {
+  padding: 0 10px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.95rem;
+  color: var(--pink-primary);
+  font-weight: 600;
+}
+
+.details-form input[type="radio"] {
+  display: none;
+}
+
+.interest-option {
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border-subtle);
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.25s var(--bounce), background-color var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.interest-option:hover {
+  border-color: var(--pink-primary);
+  color: var(--text-light);
+  transform: translateY(-2px);
+}
+
+.details-form input[type="radio"]:checked + .interest-option {
+  background: linear-gradient(135deg, var(--pink-primary), #ffd6e0);
+  color: var(--bg-navy);
+  border-color: var(--pink-primary);
+  font-weight: 700;
+  transform: scale(1.06);
+  box-shadow: 0 6px 16px var(--pink-glow);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 720px) {
+  .welcome {
+    grid-template-columns: 1fr;
+    padding: 38px 26px;
+    gap: 32px;
+    text-align: center;
+  }
+
+  .welcome-intro {
+    border-left: none;
+    border-top: 4px solid var(--pink-primary);
+    border-radius: 24px 24px 0 0;
+    padding: 24px 0 0 0;
+  }
+
+  .brand-hero {
+    justify-content: center;
+  }
+
+  .name-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== Phones & small screens ===== */
+@supports (min-height: 100dvh) {
+  body { min-height: 100dvh; }
+}
+@media (max-width: 720px) {
+  body { padding: 16px; }
+  /* 16px inputs stop iOS Safari from zooming the page when a field is focused */
+  .input-field { font-size: 16px; }
+  .welcome { padding: 32px 20px; gap: 26px; }
+  .welcome-intro p { font-size: 1.02rem; }
+  .brand-hero { font-size: clamp(2.2rem, 10.5vw, 2.8rem); gap: 10px; }
+  .login, .signup, .details { padding: 32px 22px; }
+  .login-title, .signup-title, .details-title { font-size: 1.7rem; margin-bottom: 20px; }
+  .age-row .input-field { min-width: 60px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::before, body::after, .brand-text, .brand-butterfly-logo, .brand-butterfly-logo .wing { animation: none; }
+  .magic-layer { display: none; }
+  .welcome, .login, .signup, .details, .form-message { animation: none; }
+}

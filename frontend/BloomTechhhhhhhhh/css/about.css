@@ -1,0 +1,86 @@
+/* About page only. Loaded after style.css and site.css. */
+.about { width: min(1120px, calc(100% - 40px)); margin: 0 auto; padding: 56px 0 100px; }
+
+.about-title {
+  text-align: center; margin-bottom: 52px;
+  font: 700 clamp(2.4rem, 6vw, 3.6rem) 'Fredoka', sans-serif; line-height: 1.1; letter-spacing: .5px;
+  background: linear-gradient(120deg, #ffffff, var(--pink-primary) 55%, #c9b8f0);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 4px 22px rgba(246, 194, 206, .35));
+  animation: aboutRise .7s ease backwards;
+}
+
+/* Rows: text on one side, framed photo on the other, switching sides each row */
+.about-rows { display: flex; flex-direction: column; gap: 56px; }
+.about-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 44px; align-items: center; }
+.about-row.is-flip { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+.about-col { display: flex; flex-direction: column; gap: 24px; }
+
+/* Cards */
+.about-card {
+  padding: 36px 40px; border-radius: 32px;
+  background: rgba(16, 25, 75, .4); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid var(--border-subtle);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255, 255, 255, .1);
+  transition: transform .35s var(--bounce), box-shadow .35s;
+  animation: aboutRise .7s ease backwards;
+  animation-delay: calc(var(--i, 0) * .08s + .1s);
+}
+.about-card:hover { transform: translateY(-4px); box-shadow: 0 22px 50px rgba(0, 0, 0, .36), 0 0 26px var(--pink-glow); }
+.about-intro { border-left: 4px solid var(--pink-primary); }
+
+.about-card h2 { font: 700 1.55rem 'Fredoka', sans-serif; color: var(--pink-primary); margin-bottom: 14px; }
+.about-card p { font-size: 1.1rem; line-height: 1.75; color: var(--text-light); }
+.about-card p + p { margin-top: 14px; }
+.about-card .about-note { color: var(--text-muted); }
+
+.about-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.about-list li { position: relative; padding-left: 1.7em; font-size: 1.1rem; line-height: 1.6; color: var(--text-light); }
+.about-list li::before { content: "\2726"; position: absolute; left: 0; color: var(--pink-primary); }
+
+/* Photo + navy frame (same look as the home gallery), tilted toward the text */
+.about-media {
+  position: relative; margin: 0; align-self: stretch; min-height: clamp(280px, 30vw, 380px);
+  animation: aboutRise .7s ease backwards;
+  animation-delay: calc(var(--i, 0) * .08s + .1s);
+}
+.about-media.is-left { --ty: 8deg; --tz: -2.5deg; }
+.about-media.is-right { --ty: -8deg; --tz: 2.5deg; }
+.about-frame {
+  position: absolute; inset: 0; padding: 10px; border-radius: 28px;
+  border: 1.5px solid rgba(108, 140, 255, .32);
+  background: linear-gradient(160deg, #1b2d7a 0%, #10194b 55%, #0B1233 100%);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .12);
+  transform: perspective(1200px) rotateY(var(--ty)) rotate(var(--tz));
+  transition: transform .6s cubic-bezier(.22, .8, .24, 1), box-shadow .5s, border-color .5s;
+}
+.about-media:hover .about-frame {
+  transform: perspective(1200px) rotateY(calc(var(--ty) * .3)) rotate(calc(var(--tz) * .3)) translateY(-6px);
+  border-color: rgba(246, 194, 206, .5);
+  box-shadow: 0 28px 58px rgba(0, 0, 0, .5), 0 0 34px var(--pink-glow), inset 0 1px 0 rgba(255, 255, 255, .14);
+}
+.about-frame > img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 19px; }
+
+@keyframes aboutRise {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 860px) {
+  .about-row, .about-row.is-flip { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+  .about-media { order: -1; min-height: 260px; width: min(100%, 480px); justify-self: center; }
+  .about-media.is-left { --ty: 5deg; --tz: -1.5deg; }
+  .about-media.is-right { --ty: -5deg; --tz: 1.5deg; }
+}
+@media (max-width: 720px) {
+  .about { padding: 36px 0 70px; }
+  .about-title { margin-bottom: 34px; }
+  .about-rows { gap: 48px; }
+  .about-col { gap: 20px; }
+  .about-card { padding: 28px 24px; border-radius: 26px; }
+  .about-card p, .about-list li { font-size: 1.02rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-title, .about-card, .about-media { animation: none; }
+  .about-frame { transition: none; }
+}

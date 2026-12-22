@@ -1,0 +1,21 @@
+backend/.env
+backend/girls_club.sql
+# Dependencies
+backend/node_modules/
+
+# Environment variables and database export
+backend/.env
+.env
+backend/girls_club.sql
+
+# IDE files
+.idea/
+**/.idea/
+.vscode/
+*.iml
+
+# Operating system files
+.DS_Store
+Thumbs.db
+**/.idea/
+**/*.iml
