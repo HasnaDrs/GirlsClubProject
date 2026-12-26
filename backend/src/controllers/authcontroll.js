@@ -113,8 +113,12 @@ export const login = async (req, res) => {
         }
 
         const user = users[0];
+        // After finding the user
+        console.log("CHECK 1: User found");
 
         // 4. Compare the entered password with the stored hash
+        console.log("CHECK 2: Starting password comparison");
+
         const passwordMatch = await bcrypt.compare(
             password,
             user.password
@@ -125,25 +129,29 @@ export const login = async (req, res) => {
                 message: "Invalid email or password"
             });
         }
+        console.log("CHECK 3: Password comparison finished");
 
         // 5. Create a JWT
+        console.log("CHECK 4: Starting JWT creation");
+
         const token = jwt.sign(
             { id: user.id },
             process.env.JWT_SECRET,
             { expiresIn: "1d" }
         );
-
+        console.log("CHECK 5: JWT created");
         // 6. Send the token to the frontend
         return res.status(200).json({
             message: "Login successful",
             token: token
         });
 
-    } catch (error) {
-        console.error("Login error:", error.message);
+    }  catch (error) {
+    console.error("LOGIN ERROR:");
+    console.error(error.stack || error);
 
-        return res.status(500).json({
-            message: "Internal server error"
-        });
-    }
+    return res.status(500).json({
+        message: "Internal server error"
+    });
+}
 };
